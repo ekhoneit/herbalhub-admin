@@ -1,25 +1,7 @@
-import { Inter, Manrope, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { PermissionProvider } from "@/context/PermissionProvider";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const hindSiliguri = Hind_Siliguri({
-  variable: "--font-hind-siliguri",
-  subsets: ["bengali", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
+import { inter, manrope, hindSiliguriStyle } from "./fonts";
 
 export async function generateMetadata() {
   let faviconUrl = "/herbalhub-favicon.png";
@@ -51,7 +33,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${manrope.variable} ${hindSiliguri.variable} antialiased font-sans`}
+        style={hindSiliguriStyle}
+        className={`${inter.variable} ${manrope.variable} antialiased font-sans`}
       >
         <PermissionProvider>
           {children}
