@@ -33,6 +33,7 @@ export default function BrandingSettingsPage() {
     gtmId: "",
     pixelId: "",
     pixelTestEventCode: "",
+    facebookDomainVerification: "",
   });
   const [saving, setSaving] = useState(false);
 
@@ -50,6 +51,7 @@ export default function BrandingSettingsPage() {
         gtmId: settings.gtmId || "",
         pixelId: settings.pixelId || "",
         pixelTestEventCode: settings.pixelTestEventCode || "",
+        facebookDomainVerification: settings.facebookDomainVerification || "",
       });
 
       // Also dynamically update CSS variables in admin document root
@@ -329,6 +331,33 @@ export default function BrandingSettingsPage() {
               />
               <p className="text-xs text-emerald-800/80 leading-relaxed">
                 এখানে আপনার মার্কেটিং টিমের GTM ID (যেমন: <b>GTM-XXXXXXX</b>) বসিয়ে সেভ করলেই ওয়েবসাইট রিলোড ছাড়াই ফেসবুক পিক্সেল ও গুগল ট্র্যাকিং লাইভ চালু হয়ে যাবে।
+              </p>
+            </div>
+
+            {/* Meta (Facebook) Domain Verification */}
+            <div className="p-4 bg-blue-50/60 rounded-xl border border-blue-200 space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-bold text-blue-950 uppercase tracking-wider">
+                  Facebook Domain Verification
+                </label>
+                <span className="text-[11px] font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+                  Meta Business
+                </span>
+              </div>
+              <input
+                type="text"
+                placeholder='<meta name="facebook-domain-verification" content="..." />'
+                value={formData.facebookDomainVerification}
+                onChange={(e) => {
+                  // Paste the whole meta tag or just the code; only the code is kept
+                  const text = e.target.value;
+                  const fromTag = /content\s*=\s*["']([^"']*)["']/i.exec(text);
+                  setFormData({ ...formData, facebookDomainVerification: (fromTag ? fromTag[1] : text).replace(/[^A-Za-z0-9_-]/g, "") });
+                }}
+                className="w-full px-4 py-2.5 bg-white border border-blue-300 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+              />
+              <p className="text-xs text-blue-900/80 leading-relaxed">
+                Meta Business Settings → Brand Safety → Domains থেকে পাওয়া পুরো meta ট্যাগটি এখানে পেস্ট করে সেভ করুন। কোডটি নিজে থেকে আলাদা হয়ে ওয়েবসাইটে বসে যাবে। এরপর Meta-তে <b>Verify</b> চাপুন।
               </p>
             </div>
 
